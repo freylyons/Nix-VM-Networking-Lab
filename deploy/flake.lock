@@ -1,15 +1,32 @@
 {
   "nodes": {
-    "myVMconf": {
+    "guest": {
       "inputs": {
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "path": "./../declare",
+        "path": "./../guest-conf/",
         "type": "path"
       },
       "original": {
-        "path": "./../declare",
+        "path": "./../guest-conf/",
+        "type": "path"
+      },
+      "parent": [
+        "myVMconf"
+      ]
+    },
+    "myVMconf": {
+      "inputs": {
+        "guest": "guest",
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "path": "./../host-conf",
+        "type": "path"
+      },
+      "original": {
+        "path": "./../host-conf",
         "type": "path"
       },
       "parent": []
@@ -32,6 +49,22 @@
     },
     "nixpkgs_2": {
       "locked": {
+        "lastModified": 1765186076,
+        "narHash": "sha256-hM20uyap1a0M9d344I692r+ik4gTMyj60cQWO+hAYP8=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "addf7cf5f383a3101ecfba091b98d0a1263dc9b8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
         "lastModified": 1765472234,
         "narHash": "sha256-9VvC20PJPsleGMewwcWYKGzDIyjckEz8uWmT0vCDYK0=",
         "owner": "nixos",
@@ -49,7 +82,7 @@
     "root": {
       "inputs": {
         "myVMconf": "myVMconf",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs_3"
       }
     }
   },
