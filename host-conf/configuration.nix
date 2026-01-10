@@ -1,6 +1,7 @@
 { config, pkgs, guest, ... }:
 {
   imports = [ ./networking.nix ];
+  nix.settings.experimental-features = [ "flakes" "nix-command" ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -32,8 +33,7 @@
   };
   
   environment.systemPackages = with pkgs; [
-    lolcat
-    cowsay
-    neofetch
+    net-tools
+    neovim
   ];
 }
