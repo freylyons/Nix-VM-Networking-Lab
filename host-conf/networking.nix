@@ -16,8 +16,8 @@
     # configure bridges
     bridges = {
       br0.interfaces = [
-        # "tap0"
-        # "tap1"
+        "tap0"
+        "tap1"
       ];
     };
 

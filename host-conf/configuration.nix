@@ -1,4 +1,7 @@
 { config, pkgs, guest, ... }:
+let
+  guestHostname = "myVM";
+in 
 {
   imports = [ ./networking.nix ];
   nix.settings.experimental-features = [ "flakes" "nix-command" ];
@@ -35,5 +38,6 @@
   environment.systemPackages = with pkgs; [
     net-tools
     neovim
+    guest.nixosConfigurations.${guestHostname}.config.system.build.vm
   ];
 }
